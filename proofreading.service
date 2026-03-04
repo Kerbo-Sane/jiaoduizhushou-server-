@@ -1,0 +1,14 @@
+[Unit]
+Description=电信科协排版校对助手
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/proofreading-tool
+ExecStart=/opt/proofreading-tool/venv/bin/gunicorn -c gunicorn.conf.py app:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

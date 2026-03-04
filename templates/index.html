@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电信科协排版校对助手</title>
+    <link rel="icon" href="/static/logo.jpg" type="image/jpeg">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- ===== 顶栏 ===== -->
+    <header class="header">
+        <div class="header-inner">
+            <h1 class="logo"><img src="/static/logo.jpg" alt="logo" class="logo-img"> 电信科协 <span class="logo-sub">排版校对助手</span></h1>
+        </div>
+    </header>
+
+    <!-- ===== 输入区域 ===== -->
+    <section class="input-section">
+        <div class="input-panel">
+            <!-- 左侧：原稿上传 -->
+            <div class="input-card">
+                <div class="input-card-label">📄 原稿文件</div>
+                <div class="file-upload-area" id="fileDropZone">
+                    <input type="file" id="docxFile" accept=".doc,.docx" hidden>
+                    <div class="file-upload-placeholder" id="filePlaceholder">
+                        <span class="upload-icon">↑</span>
+                        <p>点击选择或拖拽上传</p>
+                        <p class="upload-hint">支持 .doc / .docx</p>
+                    </div>
+                    <div class="file-upload-selected" id="fileSelected" style="display:none;">
+                        <span class="file-icon">📎</span>
+                        <span class="file-name" id="fileName"></span>
+                        <button class="file-remove" id="fileRemove" title="移除文件">✕</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：公众号输入 -->
+            <div class="input-card">
+                <div class="input-card-label">📱 公众号文章</div>
+                <input type="text" id="wechatUrl" class="text-input"
+                       placeholder="https://mp.weixin.qq.com/s/..."
+                       spellcheck="false">
+            </div>
+        </div>
+
+        <!-- 操作栏 -->
+        <div class="action-bar">
+            <div></div>
+            <button class="btn-compare" id="btnCompare">
+                <span class="btn-text">开始对比</span>
+                <span class="btn-loading" style="display:none;">处理中...</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ===== 错误提示 ===== -->
+    <div class="error-banner" id="errorBanner" style="display:none;">
+        <span class="error-icon">⚠</span>
+        <span class="error-text" id="errorText"></span>
+        <button class="error-close" id="errorClose">✕</button>
+    </div>
+
+    <!-- ===== 差异摘要 ===== -->
+    <section class="summary-section" id="summarySection" style="display:none;">
+        <div class="summary-bar">
+            <div class="summary-stats">
+                <div class="stat">
+                    <span class="stat-num" id="statMatched">0</span>
+                    <span class="stat-label">匹配段落</span>
+                </div>
+                <div class="stat stat-warn">
+                    <span class="stat-num" id="statLeftOnly">0</span>
+                    <span class="stat-label">原稿独有</span>
+                </div>
+                <div class="stat stat-info">
+                    <span class="stat-num" id="statRightOnly">0</span>
+                    <span class="stat-label">公众号独有</span>
+                </div>
+                <div class="stat stat-danger">
+                    <span class="stat-num" id="statDiffs">0</span>
+                    <span class="stat-label">有差异段落</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 对照区域 ===== -->
+    <section class="diff-section" id="diffSection" style="display:none;">
+        <div class="diff-header">
+            <div class="diff-col-header left">
+                <span class="col-icon">📄</span>
+                <span class="col-title" id="leftTitle">原稿</span>
+            </div>
+            <div class="diff-col-header right">
+                <span class="col-icon">📱</span>
+                <span class="col-title" id="rightTitle">公众号版本</span>
+            </div>
+        </div>
+        <div class="diff-body">
+            <div class="diff-col left" id="diffLeft"></div>
+            <div class="diff-divider"></div>
+            <div class="diff-col right" id="diffRight"></div>
+        </div>
+    </section>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
